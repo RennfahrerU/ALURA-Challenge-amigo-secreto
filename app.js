@@ -23,6 +23,30 @@ function agregarAmigo() {
     // Limpiar el campo de entrada
     inputAmigo.value = '';
     
+    // Actualizar la visualización de la lista
+    mostrarListaAmigos();
+    
     // Para ir verificando    
     console.log('Amigos actuales:', amigos); 
+}
+
+    // Función para mostrar la lista de amigos en el HTML
+    // Recorre el array y crea elementos de una tabla con "<li>" para cada amigo
+function mostrarListaAmigos() {
+    
+    // Obtener el elemento de la lista
+    const listaAmigos = document.getElementById('listaAmigos');
+    
+    // Limpiar la lista existente
+    listaAmigos.innerHTML = '';
+    
+    // Iterar sobre el arreglo amigos
+    for (let i = 0; i < amigos.length; i++) {
+        // Crear un nuevo elemento de lista para cada amigo
+        const elementoLista = document.createElement('li');
+        elementoLista.textContent = amigos[i];
+        
+        // Agregar el elemento a la lista
+        listaAmigos.appendChild(elementoLista);
+    }
 }
