@@ -30,8 +30,8 @@ function agregarAmigo() {
     console.log('Amigos actuales:', amigos); 
 }
 
-    // Función para mostrar la lista de amigos en el HTML
-    // Recorre el array y crea elementos de una tabla con "<li>" para cada amigo
+// Función para mostrar la lista de amigos en el HTML
+// Recorre el array y crea elementos de una tabla con "<li>" para cada amigo
 function mostrarListaAmigos() {
     
     // Obtener el elemento de la lista
@@ -49,4 +49,27 @@ function mostrarListaAmigos() {
         // Agregar el elemento a la lista
         listaAmigos.appendChild(elementoLista);
     }
+}
+
+ // Función para sortear un amigo secreto de manera aleatoria
+ // Selecciona un nombre aleatorio del array y lo muestra en el resultado
+function sortearAmigo() {
+
+    // Validar que haya amigos disponibles
+    if (amigos.length === 0) {
+        alert('No hay amigos agregados para sortear. Por favor, agregue al menos un nombre.');
+        return;
+    }
+    
+    // Generar un índice aleatorio
+    const indiceAleatorio = Math.floor(Math.random() * amigos.length);
+    
+    // Obtener el nombre sorteado
+    const amigoSorteado = amigos[indiceAleatorio];
+    
+    // Mostrar el resultado
+    const elementoResultado = document.getElementById('resultado');
+    elementoResultado.innerHTML = `<li>El amigo secreto sorteado es: <strong>${amigoSorteado}</strong></li>`;
+    
+    console.log('Amigo sorteado:', amigoSorteado);
 }
