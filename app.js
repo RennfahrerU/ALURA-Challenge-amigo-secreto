@@ -11,9 +11,8 @@ function agregarAmigo() {
     const inputAmigo = document.getElementById('amigo');
     const nombreAmigo = inputAmigo.value.trim();
     
-    // Validar la entrada - verificar que no esté vacío
-    if (nombreAmigo === '') {
-        alert('Por favor, inserte un nombre.');
+    // Validaciones
+    if (!validarNombre(nombreAmigo)) {
         return;
     }
     
@@ -28,6 +27,75 @@ function agregarAmigo() {
     
     // Para ir verificando    
     console.log('Amigos actuales:', amigos); 
+}
+
+/**
+ * Función para validar el nombre ingresado
+ * @param {string} nombre - El nombre a validar
+ * @returns {boolean} - true si es válido, false si no
+ */
+function validarNombre(nombre) {
+    // Verificar que no esté vacío
+    if (nombre === '') {
+        alert('Por favor, inserte un nombre.');
+        return false;
+    }
+    
+    // Verificar longitud mínima (al menos 2 caracteres)
+    if (nombre.length < 2) {
+        alert('El nombre debe tener al menos 2 caracteres.');
+        return false;
+    }
+    
+    // Verificar longitud máxima (máximo 30 caracteres)
+    if (nombre.length > 30) {
+        alert('El nombre no puede tener más de 30 caracteres.');
+        return false;
+    }
+    
+    // Regex para validar que solo contenga letras, espacios y algunos caracteres especiales
+    const regexNombre = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\-']+$/;
+    if (!regexNombre.test(nombre)) {
+        alert('El nombre solo puede contener letras, espacios, guiones y apostrofes.');
+        return false;
+    }
+    
+    // Verificar que no sea solo espacios o caracteres especiales
+    const regexSoloLetras = /[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/;
+    if (!regexSoloLetras.test(nombre)) {
+        alert('El nombre debe contener al menos una letra.');
+        return false;
+    }
+    
+    // Verificar duplicados (ignorando mayúsculas/minúsculas)
+    const nombreLower = nombre.toLowerCase();
+    const yaExiste = amigos.some(amigo => amigo.toLowerCase() === nombreLower);
+    if (yaExiste) {
+        alert('Este nombre ya está en la lista.');
+        return false;
+    }
+    
+    return true;
+}
+
+/**
+ * Función para validar antes del sorteo
+ * @returns {boolean} - true si se puede sortear, false si no
+ */
+function validarSorteo() {
+    // Verificar que haya amigos en la lista
+    if (amigos.length === 0) {
+        alert('No hay amigos agregados para sortear. Por favor, agregue al menos un nombre.');
+        return false;
+    }
+    
+    // Recomendación para tener al menos 2 amigos para un sorteo más divertido
+    if (amigos.length === 1) {
+        const confirmar = confirm('Solo tienes 1 amigo en la lista. ¿Estás seguro de que quieres sortear con una sola opción?');
+        return confirmar;
+    }
+    
+    return true;
 }
 
 // Función para mostrar la lista de amigos en el HTML
@@ -54,10 +122,8 @@ function mostrarListaAmigos() {
  // Función para sortear un amigo secreto de manera aleatoria
  // Selecciona un nombre aleatorio del array y lo muestra en el resultado
 function sortearAmigo() {
-
     // Validar que haya amigos disponibles
-    if (amigos.length === 0) {
-        alert('No hay amigos agregados para sortear. Por favor, agregue al menos un nombre.');
+    if (!validarSorteo()) {
         return;
     }
     
@@ -73,3 +139,61 @@ function sortearAmigo() {
     
     console.log('Amigo sorteado:', amigoSorteado);
 }
+
+/**
+ * Función para limpiar toda la lista de amigos
+ * Utilidad adicional para reiniciar el juego
+ */
+function limpiarLista() {
+    if (amigos.length === 0) {
+        alert('La lista ya está vacía.');
+        return;
+    }
+    
+    const confirmar = confirm(`¿Estás seguro de que quieres eliminar todos los ${amigos.length} amigos de la lista?`);
+    if (confirmar) {
+        amigos.length = 0; // Vaciar el array
+        mostrarListaAmigos(); // Actualizar la visualización
+        
+        // Limpiar también el resultado si existe
+        const elementoResultado = document.getElementById('resultado');
+        elementoResultado.innerHTML = '';
+        
+        console.log('Lista limpiada');
+    }
+}
+
+/**
+ * Inicializar event listeners cuando el DOM esté listo
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    const inputAmigo = document.getElementById('amigo');
+    
+    // Event listener para validación en tiempo real
+    inputAmigo.addEventListener('input', function() {
+        const valor = this.value;
+        
+        // Remover caracteres no permitidos mientras el usuario escribe
+        const valorLimpio = valor.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\-']/g, '');
+        
+        if (valor !== valorLimpio) {
+            this.value = valorLimpio;
+        }
+        
+        // Cambiar el borde si excede la longitud máxima
+        if (valorLimpio.length > 30) {
+            this.style.borderColor = '#ff6b6b';
+            this.style.borderWidth = '2px';
+        } else {
+            this.style.borderColor = '';
+            this.style.borderWidth = '';
+        }
+    });
+    
+    // Event listener para agregar con Enter
+    inputAmigo.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            agregarAmigo();
+        }
+    });
+});
