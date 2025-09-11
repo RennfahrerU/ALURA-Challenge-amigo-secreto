@@ -2,6 +2,8 @@
 
 Esta es una aplicación web sencilla para sortear amigos secretos de manera aleatoria.
 
+https://rennfahreru.github.io/ALURA-Challenge-amigo-secreto/
+
 ![Amigo Secreto](assets/amigo-secreto.png)
 
 ## 📋 Descripción
