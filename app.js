@@ -79,6 +79,38 @@ function validarNombre(nombre) {
 }
 
 /**
+ * Función para eliminar un amigo específico de la lista
+ * @param {number} indice - Índice del amigo a eliminar
+ */
+function eliminarAmigo(indice) {
+    // Verificar que el índice sea válido
+    if (indice < 0 || indice >= amigos.length) {
+        console.error('Índice inválido para eliminar amigo');
+        return;
+    }
+    
+    const nombreAmigo = amigos[indice];
+    
+    // Confirmar la eliminación
+    const confirmar = confirm(`¿Estás seguro de que quieres eliminar a "${nombreAmigo}" de la lista?`);
+    if (confirmar) {
+        // Eliminar el amigo del array
+        amigos.splice(indice, 1);
+        
+        // Actualizar la visualización
+        mostrarListaAmigos();
+        
+        // Limpiar resultado si la lista queda vacía
+        if (amigos.length === 0) {
+            const elementoResultado = document.getElementById('resultado');
+            elementoResultado.innerHTML = '';
+        }
+        
+        console.log(`Amigo "${nombreAmigo}" eliminado. Lista actual:`, amigos);
+    }
+}
+
+/**
  * Función para validar antes del sorteo
  * @returns {boolean} - true si se puede sortear, false si no
  */
@@ -101,20 +133,53 @@ function validarSorteo() {
 // Función para mostrar la lista de amigos en el HTML
 // Recorre el array y crea elementos de una tabla con "<li>" para cada amigo
 function mostrarListaAmigos() {
-    
     // Obtener el elemento de la lista
     const listaAmigos = document.getElementById('listaAmigos');
     
     // Limpiar la lista existente
     listaAmigos.innerHTML = '';
     
+    // Si hay amigos, crear encabezado
+    if (amigos.length > 0) {
+        // Crear encabezado de la lista
+        const encabezado = document.createElement('li');
+        encabezado.className = 'list-header';
+        encabezado.innerHTML = `
+            <span>Lista de Amigos</span>
+            <span class="friends-count">${amigos.length} amigo${amigos.length === 1 ? '' : 's'}</span>
+        `;
+        listaAmigos.appendChild(encabezado);
+    }
+    
     // Iterar sobre el arreglo amigos
     for (let i = 0; i < amigos.length; i++) {
-        // Crear un nuevo elemento de lista para cada amigo
+        // Crear contenedor para cada amigo
         const elementoLista = document.createElement('li');
-        elementoLista.textContent = amigos[i];
+        elementoLista.className = 'friend-item';
         
-        // Agregar el elemento a la lista
+        // Crear elemento para el nombre
+        const nombreSpan = document.createElement('span');
+        nombreSpan.className = 'friend-name';
+        nombreSpan.textContent = amigos[i];
+        
+        // Crear botón de eliminar
+        const botonEliminar = document.createElement('button');
+        botonEliminar.className = 'delete-btn';
+        botonEliminar.onclick = () => eliminarAmigo(i);
+        botonEliminar.title = `Eliminar ${amigos[i]}`;
+        
+        // Crear imagen del ícono
+        const iconoEliminar = document.createElement('img');
+        iconoEliminar.src = 'assets/delete-icon.png';
+        iconoEliminar.alt = 'Eliminar';
+        iconoEliminar.className = 'delete-icon';
+        
+        // Ensamblar los elementos
+        botonEliminar.appendChild(iconoEliminar);
+        elementoLista.appendChild(nombreSpan);
+        elementoLista.appendChild(botonEliminar);
+        
+        // Agregar el elemento completo a la lista
         listaAmigos.appendChild(elementoLista);
     }
 }

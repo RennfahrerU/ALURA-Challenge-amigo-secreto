@@ -71,7 +71,6 @@ Sólo se necesita:
 Puedes personalizar fácilmente:
 
 - **Colores**: Modifica las variables CSS en `:root`
-- **Fuentes**: Cambia los enlaces de Google Fonts
 - **Mensajes**: Edita los textos en `app.js`
 - **Estilos**: Ajusta `style.css` según tus preferencias
 
